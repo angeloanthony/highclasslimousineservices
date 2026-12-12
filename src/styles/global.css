@@ -2944,6 +2944,17 @@ a:hover {
 .cal-frame__corner--bl { bottom: 12px; left: 12px;  border-bottom: 2px solid var(--gold-bright); border-left: 2px solid var(--gold-bright); }
 .cal-frame__corner--br { bottom: 12px; right: 12px; border-bottom: 2px solid var(--gold-bright); border-right: 2px solid var(--gold-bright); }
 
+/* Shown until the calendar is ready; sits above Cal.com's own spinner */
+.cal-status {
+  position: absolute;
+  top: 4rem; left: 1.5rem; right: 1.5rem;
+  z-index: 3;
+  text-align: center;
+  color: var(--stone-200);
+}
+.cal-status p { color: var(--stone-200); }
+.cal-status a { color: var(--gold-bright); text-decoration: underline; }
+
 /* Cal iframe fill */
 #cal-booking {
   width: 100%;
