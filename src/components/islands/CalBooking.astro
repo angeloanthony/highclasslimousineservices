@@ -1,7 +1,11 @@
 ---
+import { SITE } from '../../lib/site.js';
+
 /**
  * Cal.com inline booking embed. Island: the loader only downloads on the
- * contact page, and only once the frame scrolls into view.
+ * contact page, and only once the frame scrolls into view. Until Cal.com
+ * reports the calendar is ready (or if it never does), the frame shows a
+ * direct booking link and the phone number instead of an empty box.
  */
 interface Props {
   calLink?: string;
@@ -15,10 +19,18 @@ const { calLink = 'adventuretoursvernal/limousine-booking' } = Astro.props;
   <div class="cal-frame__corner cal-frame__corner--tr"></div>
   <div class="cal-frame__corner cal-frame__corner--bl"></div>
   <div class="cal-frame__corner cal-frame__corner--br"></div>
+  <div id="cal-status" class="cal-status">
+    <p>Loading the calendar…</p>
+    <p>
+      Not showing up?
+      <a href={`https://cal.com/${calLink}`} target="_blank" rel="noopener">Open the calendar in a new tab</a>
+      or call <a href={SITE.phoneHref}>{SITE.phone}</a>.
+    </p>
+  </div>
   <div
     id="cal-booking"
     data-cal-link={calLink}
-    style="width:100%;height:100%;overflow:scroll;min-height:680px;"
+    style="width:100%;height:100%;overflow:auto;min-height:680px;"
   >
   </div>
 </div>
@@ -64,6 +76,10 @@ const { calLink = 'adventuretoursvernal/limousine-booking' } = Astro.props;
       })(window, 'https://app.cal.com/embed/embed.js', 'init');
 
       window.Cal('init', { origin: 'https://cal.com' });
+      window.Cal('on', {
+        action: 'linkReady',
+        callback: () => document.getElementById('cal-status')?.remove(),
+      });
       window.Cal('inline', {
         elementOrSelector: '#cal-booking',
         calLink: mount.dataset.calLink,
