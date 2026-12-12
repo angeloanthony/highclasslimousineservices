@@ -2839,6 +2839,19 @@ a:hover {
   flex-shrink: 0;
 }
 
+/* "Call before you book" notice, directly above the calendar */
+.cal-callfirst {
+  max-width: 640px;
+  margin: 0 auto 2.5rem;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  border: 1px solid var(--gold-bright);
+  border-radius: 10px;
+  background: rgba(212,185,127,0.1);
+}
+.cal-callfirst h3 { color: var(--gold-bright); margin-bottom: 0.5rem; }
+.cal-callfirst p  { color: var(--ivory); font-size: 1rem; line-height: 1.7; margin-bottom: 1.25rem; }
+
 /* Cal.com frame */
 /* Cal.com frame wrapper — 3D tilt + shimmer + glow */
 .cal-frame {

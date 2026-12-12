@@ -10,7 +10,7 @@ export const SITE = {
   phone: '(435) 219-9447',
   phoneHref: 'tel:+14352199447',
   phoneSchema: '+1-435-219-9447',
-  email: 'info@highclasslimousineservices.com',
+  email: 'adventuretoursvernal@gmail.com',
   themeColor: '#0f1626',
   locale: 'en_US',
   defaultOgImage: '/images/og-home.webp',
